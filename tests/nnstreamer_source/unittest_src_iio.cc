@@ -334,6 +334,7 @@ build_dev_dir_dev_data (iio_dev_dir_struct *iio_dev)
     if (iio_dev->dev_device_dir_fd < 0) {
       status = -1;
     }
+    pthread_join (thread_read, NULL);
   }
 
   return status;
