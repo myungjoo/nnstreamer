@@ -23,6 +23,10 @@ jobs:
   asan-ubsan:
     name: Unit tests with ASan and UBSan
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [ 1, 2, 3, 4 ]
     timeout-minutes: 30
     env:
       # A test missing here fails the job, so that a lost dependency cannot
@@ -73,12 +77,16 @@ jobs:
     - uses: actions/upload-artifact@v4
       if: failure()
       with:
-        name: asan-ubsan-logs
+        name: asan-ubsan-logs-${{ matrix.n }}
         path: build/meson-logs/
 
   tsan:
     name: Threaded tests with TSan
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [ 1, 2, 3, 4 ]
     timeout-minutes: 30
     env:
       # The unit tests of tensor_filter are left out: their races between a caps
@@ -127,7 +135,7 @@ jobs:
     - uses: actions/upload-artifact@v4
       if: failure()
       with:
-        name: tsan-logs
+        name: tsan-logs-${{ matrix.n }}
         path: |
           tsan-logs/
           build/meson-logs/
