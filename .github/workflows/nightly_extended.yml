@@ -7,6 +7,8 @@ on:
     # 06:30 KST, after the nightly builds of 19:00 to 20:00 UTC
     - cron: "30 21 * * 0-4"
   workflow_dispatch:
+  push:
+    branches: [ nightly-extended-verify ]
 
 permissions:
   contents: read
